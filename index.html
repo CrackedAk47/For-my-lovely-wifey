@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wholesome Digital Gift</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        background: linear-gradient(135deg, #1a0026 0%, #2d0040 100%);
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        color: #b3e0ff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+    .container { 
+        max-width: 600px; 
+        margin:auto; 
+        padding:20px; 
+        z-index:1; 
+        width: 100%;
+    }
+    h1 {
+        color:#b3e0ff;
+        font-size:42px;
+        font-weight:600;
+        text-shadow:0 0 8px #b3e0ff;
+        margin-bottom:30px;
+        font-family: 'Dancing Script', cursive;
+    }
+    .warning-box {
+        background:rgba(255, 255, 255, 0.15);
+        color:#b3e0ff;
+        padding:25px;
+        margin:30px auto;
+        border-radius:15px;
+        width:90%;
+        box-shadow:0 0 15px rgba(179, 224, 255, 0.4);
+        font-size:22px;
+        position:relative;
+        border:2px solid #b3e0ff;
+        backdrop-filter: blur(5px);
+    }
+    .warning-box::before {
+        content:"💙";
+        position:absolute;
+        top:-25px;
+        left:50%;
+        transform:translateX(-50%);
+        font-size:30px;
+        background:#1a0026;
+        border-radius:50%;
+        width:50px;
+        height:50px;
+        line-height:50px;
+        text-align:center;
+        z-index: 2;
+        border: 2px solid #b3e0ff;
+    }
+    .warning-icon { font-size:36px; color:#b3e0ff; margin-bottom:15px; text-shadow:0 0 5px #b3e0ff; }
+    .warning-title { color:#b3e0ff; font-size:32px; margin-bottom:15px; text-shadow:0 0 5px #b3e0ff; font-family: 'Dancing Script', cursive; }
+    .warning-text { color:#b3e0ff; font-size:20px; line-height:1.4; }
+    .buttons-container { display:flex; flex-wrap:wrap; justify-content:center; gap:25px; margin:40px 0; }
+    .letter-button {
+        width:130px; height:160px; background:rgba(255, 255, 255, 0.15); border:2px solid #b3e0ff;
+        border-radius:10px; padding:15px 10px; color:#b3e0ff; font-weight:600; font-size:18px;
+        cursor:pointer; transition:all 0.3s ease; box-shadow:0 0 10px rgba(179, 224, 255, 0.4);
+        display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+        backdrop-filter: blur(5px);
+    }
+    .letter-button i { font-size:32px; color:#b3e0ff; margin-bottom:15px; text-shadow:0 0 5px #b3e0ff; }
+    .letter-title { font-size:20px; font-weight:700; margin-bottom:5px; color:#b3e0ff; text-shadow:0 0 3px #b3e0ff; font-family: 'Dancing Script', cursive; }
+    .letter-subtitle { font-size:14px; opacity:0.9; }
+    .letter-button:hover { transform:translateY(-5px); box-shadow:0 0 15px rgba(179, 224, 255, 0.6); }
+    .game-button {
+        background:rgba(255, 255, 255, 0.15); border:2px solid #b3e0ff; border-radius:50px; padding:15px 30px;
+        color:#b3e0ff; font-weight:600; font-size:20px; cursor:pointer; transition:all 0.3s ease;
+        box-shadow:0 0 10px rgba(179, 224, 255, 0.4); display:flex; flex-direction:column;
+        align-items:center; justify-content:center; margin:0 auto; width:250px;
+        backdrop-filter: blur(5px);
+    }
+    .game-button i { font-size:28px; margin-bottom:8px; color:#b3e0ff; text-shadow:0 0 5px #b3e0ff; }
+    .game-button:hover { transform:translateY(-5px); box-shadow:0 0 15px rgba(179, 224, 255, 0.6); }
+    .footer { margin-top:40px; color:#b3e0ff; font-size:18px; text-shadow:0 0 3px #b3e0ff; }
+    .modal { 
+        display:none; 
+        position:fixed; 
+        top:0; 
+        left:0; 
+        width:100%; 
+        height:100%;
+        background: rgba(26,0,38,0.95); 
+        z-index:100; 
+        justify-content:center; 
+        align-items:center; 
+        backdrop-filter: blur(5px);
+    }
+    .modal-content { 
+        background:rgba(34, 0, 56, 0.95); 
+        padding:30px; 
+        border-radius:15px; 
+        max-width:500px; 
+        width:90%; 
+        max-height:80vh;
+        overflow-y:auto; 
+        box-shadow:0 0 20px rgba(179, 224, 255, 0.6); 
+        position:relative; 
+        border:2px solid #b3e0ff;
+        color:#b3e0ff; 
+        font-size:20px; 
+    }
+    .close-modal { 
+        position:absolute; 
+        top:15px; 
+        right:15px; 
+        font-size:28px; 
+        color:#b3e0ff; 
+        cursor:pointer; 
+        text-shadow:0 0 5px #b3e0ff; 
+        transition: transform 0.3s;
+    }
+    .close-modal:hover {
+        transform: scale(1.2);
+    }
+    .modal-title { color:#b3e0ff; font-size:28px; margin-bottom:20px; text-align:center; text-shadow:0 0 5px #b3e0ff; font-family: 'Dancing Script', cursive; }
+    .modal-description { color:#b3e0ff; font-size:20px; line-height:1.5; margin-bottom:20px; text-align:left; }
+    .modal-description ul { text-align:left; margin-left:20px; margin-bottom:15px; }
+    .modal-description li { margin-bottom:8px; }
+
+    .stars, .hearts { position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; z-index:-1; }
+    .star { position:absolute; width:8px; height:8px; background-color:#b3e0ff; border-radius:50%; opacity:0.8; animation:twinkle 3s infinite ease-in-out; }
+    @keyframes twinkle {0%,100%{opacity:0.2;}50%{opacity:1;}}
+
+    .heart { position:absolute; font-size:18px; opacity:0; animation:fall 5s linear infinite; }
+    @keyframes fall {0%{top:-10%;opacity:1;}100%{top:100%;opacity:0;}}
+
+    /* Embedded Game Box - KEEPING ORIGINAL BACKGROUND */
+    #game-container {
+        display:none; 
+        position:fixed; 
+        top:50%; 
+        left:50%; 
+        transform:translate(-50%, -50%);
+        width:90%; 
+        max-width:400px; 
+        height:80vh; 
+        max-height:600px;
+        background: url('https://img.freepik.com/free-photo/anime-style-clouds_23-2151071677.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center center/cover;
+        border-radius:25px; 
+        box-shadow:0 0 20px rgba(179, 224, 255, 0.6); 
+        z-index:1000; 
+        overflow:hidden;
+        border: 2px solid #b3e0ff;
+    }
+    #game-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        background: rgba(34, 0, 56, 0.8);
+        border-bottom: 2px solid #b3e0ff;
+    }
+    #game-score { font-size:20px; font-weight:bold; color:#b3e0ff; text-shadow:2px 2px 5px rgba(0,0,0,0.7); }
+    #game-timer { font-size:20px; font-weight:bold; color:#b3e0ff; text-shadow:2px 2px 5px rgba(0,0,0,0.7); }
+    #exit-game { 
+        background: transparent; 
+        border: none; 
+        color: #ff6b6b; 
+        font-size: 24px; 
+        cursor: pointer; 
+        text-shadow: 0 0 5px rgba(255, 107, 107, 0.7);
+        transition: transform 0.3s;
+    }
+    #exit-game:hover {
+        transform: scale(1.2);
+    }
+    #game-play-area {
+        position: relative;
+        width: 100%;
+        height: calc(100% - 50px);
+        overflow: hidden;
+    }
+    .character { 
+        position:absolute; 
+        width: 60px; 
+        height: 60px; 
+        cursor:pointer; 
+        user-select:none; 
+        transition:transform 0.1s;
+        object-fit: contain;
+    }
+    #game-over {
+        display:none; 
+        position:absolute; 
+        top:50%; 
+        left:50%; 
+        transform:translate(-50%, -50%);
+        background: rgba(34,0,56,0.95); 
+        padding:30px; 
+        border-radius:20px; 
+        text-align:center;
+        box-shadow:0 0 20px rgba(179, 224, 255, 0.6); 
+        border:2px solid #b3e0ff; 
+        color:#b3e0ff; 
+        z-index:1002;
+        width:80%; 
+        max-width:350px;
+    }
+    #final-score { font-size:28px; margin:15px 0; color:#b3e0ff; text-shadow:0 0 5px #b3e0ff; }
+    #play-again, #back-to-gift { 
+        background:#7a42f4; 
+        border:none; 
+        border-radius:50px; 
+        padding:12px 25px; 
+        color:white;
+        font-weight:600; 
+        font-size:18px; 
+        cursor:pointer; 
+        transition:all 0.3s ease; 
+        margin:10px 5px 0;
+        display: inline-block;
+    }
+    #play-again:hover, #back-to-gift:hover { background:#a56cff; transform:translateY(-3px); }
+    #congrats { display:none; color:#b3e0ff; font-size:26px; font-weight:700; text-shadow:0 0 5px #b3e0ff; margin-bottom:10px; }
+    
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+        h1 { font-size: 32px; }
+        .warning-box { padding: 20px 15px; }
+        .warning-title { font-size: 28px; }
+        .warning-text { font-size: 18px; }
+        .buttons-container { gap: 15px; }
+        .letter-button { width: 110px; height: 140px; }
+        .letter-title { font-size: 18px; }
+        .modal-content { padding: 20px 15px; }
+        #game-container { 
+            width: 95%; 
+            height: 70vh; 
+            max-height: 500px;
+        }
+        .character { width: 50px; height: 50px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💙 A Special Gift For My Love 💙</h1>
+
+<div class="warning-box">
+    <div class="warning-icon"><i class="fas fa-exclamation-circle"></i></div>
+    <h2 class="warning-title">Content Warning!</h2>
+    <p class="warning-text">The content you're about to see contains extreme levels of SILLY AND HEARTFELT WRITTEN STUFF.. Proceed with BIG CAUTIONNNN.</p>
+</div>
+
+<div class="buttons-container">
+    <button class="letter-button" onclick="openModal('journey')">
+        <i class="fas fa-road"></i>
+        <div class="letter-title">Our Journey</div>
+        <div class="letter-subtitle">Click to read</div>
+    </button>
+    <button class="letter-button" onclick="openModal('apology')">
+        <i class="fas fa-hand-holding-heart"></i>
+        <div class="letter-title">My Apology</div>
+        <div class="letter-subtitle">Click to read</div>
+    </button>
+    <button class="letter-button" onclick="openModal('future')">
+        <i class="fas fa-calendar-days"></i>
+        <div class="letter-title">Future Plans</div>
+        <div class="letter-subtitle">Click to read</div>
+    </button>
+</div>
+
+<button class="game-button" onclick="startGame()">
+    <i class="fas fa-gamepad"></i> Click The Cinnamoroll
+</button>
+
+<div class="footer">Made for MY LOVELY WIFEYYY</div>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h2 class="modal-title" id="modal-title">Title</h2>
+        <p class="modal-description" id="modal-description">Description will appear here.</p>
+    </div>
+</div>
+
+<div id="game-container">
+    <div id="game-header">
+        <div id="game-score">Score: 0</div>
+        <button id="exit-game" onclick="exitGame()"><i class="fas fa-times-circle"></i></button>
+        <div id="game-timer">Time: 20s</div>
+    </div>
+    <div id="game-play-area">
+        <div id="congrats">Baby, you did so well! 💙</div>
+        <div id="game-over">
+            <p>Your final score:</p>
+            <div id="final-score">0</div>
+            <button id="play-again" onclick="startGame()">Play Again</button>
+            <button id="back-to-gift" onclick="exitGame()">Back to Gift</button>
+        </div>
+    </div>
+</div>
+
+<div class="stars">
+    <div class="star" style="top:10%; left:15%; animation-delay:0s;"></div>
+    <div class="star" style="top:40%; left:25%; animation-delay:1s;"></div>
+    <div class="star" style="top:60%; left:75%; animation-delay:2s;"></div>
+    <div class="star" style="top:30%; left:90%; animation-delay:3s;"></div>
+    <div class="star" style="top:80%; left:50%; animation-delay:4s;"></div>
+    <div class="star" style="top:20%; left:65%; animation-delay:5s;"></div>
+    <div class="star" style="top:70%; left:35%; animation-delay:6s;"></div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+function createHearts() {
+    const heartsContainer = document.getElementById('hearts');
+    for(let i=0;i<12;i++){
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '<i class="fas fa-heart"></i>';
+        heart.style.color = i%2===0?'#b3e0ff':'#99c2ff';
+        heart.style.left = Math.random()*100+'%';
+        heart.style.animationDuration = (Math.random()*4+3)+'s';
+        heart.style.animationDelay = Math.random()*5+'s';
+        heartsContainer.appendChild(heart);
+    }
+}
+
+// Modal
+function openModal(type){
+    const modal = document.getElementById('modal');
+    const title = document.getElementById('modal-title');
+    const desc = document.getElementById('modal-description');
+    modal.style.display='flex';
+    if(type==='journey'){
+        title.textContent='Our Journey Together';
+        desc.innerHTML=`<p>From the day I met you till now I've never slightly felt like I am uncomfy with you or feeling a lack of trust..</p>
+        <p>I cherish the memories we've created together from our first awkward ass date to our small interactions like the time you gave me the ferreros and kinderjoy or that chocolate you sneakily gave me during valentines dayy AHHHDHFGSDGHF</p>
+        <p>Through all the ups and downs, you've been my constant source of happiness and comfort and you'll always will cause no girl can ever match you because you are MORE than perfectt!!</p>`;
+    } else if(type==='apology'){
+        title.textContent='My DEAREST Apology';
+        desc.innerHTML=`<p>Honestly you are the best decision I've ever made because you never left me or just stayed quiet whenever my dumbass was doing something..</p>
+        <p>You told me what you felt I needed to change in myself so I can be a better husband for you and you kept hope in times I didn't have hope in myself...</p>
+        <p>I still feel bad for all the times I've hurt you and I PROMISE TO BE THE BEST HUBBY FOR YOUUU!!</p>`;
+    } else if(type==='future'){
+        title.textContent='Our Future Plans';
+        desc.innerHTML=`<p>I have so much planned for us in the future.. fun dates, tons of travelling and just a peaceful and unproblematic life cause I'm sure that every problem we come across we will fix itt!!</p>
+        <p>I look forward to creating SOO MANYYYY beautiful memories, supporting each your future goals, and building a life filled with love and laughterr!</p>
+        <p>I'll make sure you won't feel sad or unhappy like you're feeling in that annoying place cause they don't support you at all at anything trust me when we become roomies im treating you LIKE A GODDESSSS!!</p>`;
+    }
+}
+function closeModal(){document.getElementById('modal').style.display='none';}
+window.onclick=function(e){if(e.target===document.getElementById('modal')) closeModal();}
+
+// Game variables
+let gameScore=0, timeLeft=20, gameActive=false, gameTimer, characterIntervals = [];
+
+// Game functions
+function startGame(){
+    gameScore=0; timeLeft=20; gameActive=true;
+    document.getElementById('game-container').style.display='block';
+    document.getElementById('game-score').textContent='Score: 0';
+    document.getElementById('game-timer').textContent='Time: 20s';
+    document.getElementById('game-over').style.display='none';
+    document.getElementById('congrats').style.display='none';
+    
+    // Clear any existing characters
+    const existingChars=document.querySelectorAll('.character'); 
+    existingChars.forEach(c=>c.remove());
+    
+    // Clear any existing intervals
+    clearInterval(gameTimer);
+    characterIntervals.forEach(interval => clearInterval(interval));
+    characterIntervals = [];
+    
+    // Start timer
+    gameTimer=setInterval(updateTimer,1000);
+
+    // Spawn characters
+    const characterInterval = setInterval(()=>{
+        if(gameActive){
+            Math.random()<0.6?createCharacter('cinnamoroll'):createCharacter('kuromi');
+        }
+    },1000);
+    characterIntervals.push(characterInterval);
+}
+
+function updateTimer(){
+    timeLeft--;
+    document.getElementById('game-timer').textContent=`Time: ${timeLeft}s`;
+    if(timeLeft<=0) endGame();
+}
+
+function endGame(){
+    gameActive=false;
+    clearInterval(gameTimer);
+    characterIntervals.forEach(interval => clearInterval(interval));
+    characterIntervals = [];
+    
+    document.getElementById('final-score').textContent=gameScore;
+    document.getElementById('game-over').style.display='block';
+    
+    if(gameScore > 5) {
+        document.getElementById('congrats').style.display='block';
+    }
+    
+    const existingChars=document.querySelectorAll('.character'); 
+    existingChars.forEach(c=>c.remove());
+}
+
+function exitGame(){
+    gameActive = false;
+    clearInterval(gameTimer);
+    characterIntervals.forEach(interval => clearInterval(interval));
+    characterIntervals = [];
+    
+    document.getElementById('game-container').style.display='none';
+    
+    const existingChars=document.querySelectorAll('.character'); 
+    existingChars.forEach(c=>c.remove());
+}
+
+function createCharacter(type){
+    const gameArea = document.getElementById('game-play-area');
+    const char=document.createElement('img');
+    char.src=type==='cinnamoroll'?
+        'https://static.wikia.nocookie.net/hellokitty/images/9/9a/Sanrio_Characters_Cinnamoroll_Image005.png/revision/latest?cb=20170403182755' : 
+        'https://static.wikia.nocookie.net/hellokitty/images/8/8d/Sanrio_Characters_Kuromi_Image016.png/revision/latest?cb=20170404142717';
+    char.className='character';
+    char.alt=type;
+    
+    // Set position with boundaries
+    const maxLeft = gameArea.offsetWidth - 60;
+    char.style.left = Math.random() * maxLeft + 'px';
+    char.style.top='-60px';
+    
+    gameArea.appendChild(char);
+    
+    let speed=2+Math.random()*3;
+    const fall=setInterval(()=>{
+        if(!gameActive){
+            clearInterval(fall);
+            return;
+        }
+        
+        const currentTop = parseFloat(char.style.top);
+        char.style.top = (currentTop + speed) + 'px';
+        
+        if(currentTop > gameArea.offsetHeight){
+            char.remove(); 
+            clearInterval(fall);
+        }
+    },20);
+    
+    char.addEventListener('click',()=>{
+        if(!gameActive) return;
+        
+        gameScore += type==='cinnamoroll' ? 1 : -1;
+        if (gameScore < 0) gameScore = 0;
+        
+        char.style.transform='scale(1.2)';
+        setTimeout(()=>{
+            char.remove();
+            clearInterval(fall);
+        },100);
+        
+        document.getElementById('game-score').textContent=`Score: ${gameScore}`;
+    });
+    
+    // Add this interval to our tracking array
+    characterIntervals.push(fall);
+}
+
+window.onload=createHearts;
+</script>
+</body>
+</html>
